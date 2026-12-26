@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8ef">
+<title>A Little World for Hemana 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--pink:#ef6e9b;--deep:#a94370;--ink:#60354b;--soft:#fff4f7;--gold:#e9b65d;--line:#f4cbd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fff8f7,#ffeaf1 48%,#fff6ec);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #8b4770;outline-offset:3px}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.35;pointer-events:none;z-index:0}
+.orb1{width:240px;height:240px;background:#ffc5d8;top:8%;left:-100px}.orb2{width:280px;height:280px;background:#ffe0a8;right:-130px;top:52%}
+main{width:min(900px,100%);margin:auto;padding:24px 17px 70px;position:relative;z-index:1}
+.hero,.panel{background:#ffffffd9;border:1px solid #f6d2de;border-radius:28px;box-shadow:0 18px 50px #a94a6b12}
+.hero{text-align:center;padding:42px 22px 36px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#f3b5c9;font-size:34px}.hero:before{top:20px;left:25px}.hero:after{bottom:20px;right:25px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#b66b87;font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+h1{font-size:clamp(48px,10vw,90px);line-height:.95;color:#d95083;margin:17px 0 8px}
+h2{font-size:clamp(26px,5vw,38px);color:#a94370;margin:0 0 13px}
+h3{font-size:23px;margin:0 0 8px;color:#a94370}
+p{line-height:1.75;font-size:16px}
+.hero p{max-width:570px;margin:12px auto 23px}
+.btn{border:0;border-radius:999px;padding:13px 21px;background:linear-gradient(135deg,#f47ba4,#cc4f83);color:white;font-weight:700;box-shadow:0 9px 20px #d9508330;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.08)}
+.btn.secondary{background:#fff0f5;color:#a94370;border:1px solid #f3c4d4;box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#f0c979,#d79c45);color:#573c36}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#musicStatus{font-size:12px;color:#9d7183;margin-top:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 24px}
+nav button{border:1px solid #f1cbd8;background:#fff9fb;color:#98516d;border-radius:99px;padding:9px 13px;font-size:12px;font-weight:700}
+nav button:hover{background:#ffe8ef}
+.panel{padding:28px 23px;margin:18px 0;scroll-margin-top:16px}
+.center{text-align:center}
+.sub{color:#956b7c;font-size:14px;margin-top:-4px}
+.hidden{display:none!important}
+.note{background:#fff4f7;border:1px dashed #e9a8bf;border-radius:20px;padding:20px;text-align:left}
+.note p{margin:9px 0}
+.kannada{font-weight:700;color:#a94370}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.tile{border:1px solid #f1cbd8;background:#fff8fa;border-radius:18px;padding:15px;text-align:center;min-height:110px}
+.tile strong{display:block;color:#a94370;margin-bottom:6px}
+.reveal{margin-top:12px;padding:14px;background:#fff0f5;border-radius:15px;line-height:1.6}
+.envelope{width:min(300px,90%);height:180px;margin:20px auto;background:#f7a9c2;border-radius:12px;position:relative;display:grid;place-items:center;box-shadow:0 12px 25px #b64c7420;cursor:pointer;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#fbd0dc;clip-path:polygon(0 0,100% 0,50% 60%)}
+.envelope span{position:relative;z-index:1;font-size:42px;margin-top:42px}
+.scratch-wrap{max-width:430px;margin:18px auto;position:relative;height:145px;border-radius:18px;overflow:hidden;border:1px solid #efc0d0;background:#fff0f5}
+.scratch-underlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;font-weight:700;color:#a94370;line-height:1.5}
+canvas{position:absolute;inset:0;width:100%;height:145px;border-radius:18px;touch-action:none;display:block;z-index:2}
+.cake{font-size:90px;line-height:1.2;cursor:pointer;user-select:none;filter:drop-shadow(0 8px 8px #9f587322)}
+.flower{font-size:42px;border:0;background:#fff3f7;border-radius:18px;padding:14px;min-height:86px}
+.cookie{font-size:70px;cursor:pointer;display:inline-block;transition:.2s}.cookie:hover{transform:rotate(-10deg) scale(1.08)}
+.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 15px;border:1px solid #efc6d4;border-radius:14px;background:#fff9fb;color:var(--ink)}
+.quiz-option:hover{background:#ffeaf1}
+.progress{height:8px;background:#f8dce5;border-radius:20px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:#e96c98;width:0;transition:.3s}
+footer{text-align:center;color:#ad8292;font-size:12px;padding:25px}
+.float{position:fixed;bottom:-40px;z-index:5;pointer-events:none;animation:rise 7s linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.confetti{position:fixed;top:-15px;z-index:9;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+.small{font-size:12px;color:#a77b8d}
+hr{border:0;border-top:1px solid #f4dce4;margin:20px 0}
+@media(max-width:520px){.panel{padding:23px 16px}.hero{padding:38px 17px 30px}nav{gap:6px}nav button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+<main>
+<section class="hero" id="top">
+  <div style="font-size:38px">🎀 💗 🦋</div>
+  <div class="eyebrow">A tiny world made just for you</div>
+  <h1>Hey, Hemana!</h1>
+  <p>Someone has been planning a little surprise for you. It includes love, laughter, a little drama and a whole lot of friendship.</p>
+  <div class="actions">
+    <button class="btn" id="openBtn">Open your surprise 💌</button>
+    <button class="btn secondary" id="musicBtn">♫ Play our birthday tune</button>
+  </div>
+  <div id="musicStatus">Music starts when you press play — a little original melody made for this page.</div>
+</section>
+
+<div id="journey" class="hidden">
+<nav aria-label="Surprise sections">
+<button data-go="letter">💌 Letter</button><button data-go="scratch">🎁 Scratch</button><button data-go="cake">🎂 Cake</button><button data-go="fortune">🥠 Fortune</button><button data-go="quiz">😂 Quiz</button><button data-go="garden">🌷 Wishes</button><button data-go="reasons">💗 Reasons</button><button data-go="awards">🏆 Awards</button><button data-go="final">✨ Final</button>
+</nav>
+
+<section class="panel center" id="letter">
+  <div class="eyebrow">Surprise 01 · from my heart</div><h2>A letter for my girl</h2>
+  <p class="sub">Tap the envelope. No peeking before that! 👀</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the secret letter"><span>💌</span></div>
+  <div id="letterText" class="note hidden">
+    <h3>To my Hemanaaaa ❤️</h3>
+    <p>Who knew that in this engineering journey, one and a half years ago, I would meet someone who would become such a special part of my life?</p>
+    <p>With you, there isn't just one special memory. Somehow, every ordinary moment becomes a memory — every random conversation, every laugh, every silly discussion and every little bit of madness.</p>
+    <p>You are a whole package: emotional, caring, funny, dramatic, crazy and sometimes a complete headache! 😂 But that is exactly what makes you YOU.</p>
+    <p class="kannada">ನೀನು ನನ್ನ engineering life ಅಲ್ಲಿ ಸಿಕ್ಕಿರೋ ತುಂಬಾ ಒಳ್ಳೆಯ gift ಕಣೇ. ನಿನ್ನ ಜೊತೆ ಇರೋ ಪ್ರತಿಯೊಂದು ಕ್ಷಣನೂ ನನಗೆ ತುಂಬಾ special. ❤️</p>
+    <p>I may tease you, irritate you and act silly, but I hope you always know how special you are to me. I wish you happiness, courage, success and every beautiful thing your heart quietly wishes for.</p>
+    <p class="kannada">Engineering mugiyabahudu, college life change aagabahudu, aadre nam friendship matra mugiybardu, okay na? 🥹</p>
+    <p>Thank you for being my gossip partner, my emotional support, my favourite headache and my partner in crime. Here's to more laughter, silly fights, secrets, adventures and memories — long after engineering too.</p>
+    <p><strong>If I had to live this engineering life all over again, I would still wish to meet you.</strong></p>
+    <p style="text-align:right;color:#c64f82;font-family:Georgia,serif;font-size:20px">Love you loads,<br>Your forever partner in crime 🫂</p>
+  </div>
+</section>
+
+<section class="panel center" id="scratch">
+  <div class="eyebrow">Surprise 02 · little reveal</div><h2>Scratch to reveal! 🎁</h2>
+  <p class="sub">Rub the pink card with your finger or mouse.</p>
+  <div class="scratch-wrap">
+    <div class="scratch-underlay">SURPRISE! You are one of my favourite people, and I'm so lucky our paths crossed. 💗</div>
+    <canvas id="scratchCanvas" width="860" height="290" aria-label="Scratch the pink coating to reveal the message underneath"></canvas>
+  </div>
+  <button class="btn secondary" id="resetScratch">Reset the surprise</button>
+</section>
+
+<section class="panel center" id="cake">
+  <div class="eyebrow">Surprise 03 · make a wish</div><h2>Your birthday cake 🎂</h2>
+  <p>Tap the cake to blow out the candles and make your biggest wish!</p>
+  <div class="cake" id="cakeEmoji" role="button" tabindex="0" aria-label="Blow out the birthday candles">🎂</div>
+  <div id="cakeMsg" class="reveal">Three… two… one… tap the cake! 🕯️</div>
+  <button class="btn secondary" id="relight">Light the candles again</button>
+</section>
+
+<section class="panel center" id="fortune">
+  <div class="eyebrow">Surprise 04 · a tiny prediction</div><h2>Birthday fortune cookie 🥠</h2>
+  <p>Tap the cookie and let the universe tell you something.</p>
+  <div class="cookie" id="cookie" role="button" tabindex="0" aria-label="Open fortune cookie">🥠</div>
+  <div id="fortuneMsg" class="reveal">Your fortune is waiting…</div>
+</section>
+
+<section class="panel" id="quiz">
+  <div class="eyebrow center">Surprise 05 · friendship test</div><h2 class="center">How well do you know us? 😂</h2>
+  <p class="sub center">A very serious test. The examiner is your partner in crime.</p>
+  <div class="progress"><span id="quizProgress"></span></div>
+  <div id="quizArea"><h3 id="question">Ready, madam?</h3><div id="options"></div><p id="quizFeedback" class="small"></p></div>
+  <div id="quizDone" class="reveal hidden center">Official result: certified partners in crime. No appeal accepted. 😂❤️</div>
+</section>
+
+<section class="panel center" id="garden">
+  <div class="eyebrow">Surprise 06 · pick a flower</div><h2>A little wish garden 🌷</h2>
+  <p>Every flower has a wish. Tap all of them!</p>
+  <div class="grid" id="flowers">
+    <button class="flower" data-wish="May your dreams find their way to you, one by one. ✨">🌸</button>
+    <button class="flower" data-wish="May you always have people who make you feel loved and understood. 💗">🌷</button>
+    <button class="flower" data-wish="May your confidence grow bigger than your worries. 🌻">🌻</button>
+    <button class="flower" data-wish="May life surprise you with beautiful opportunities. 🦋">🌼</button>
+    <button class="flower" data-wish="May your smile stay, even on the difficult days. 🌺">🌺</button>
+    <button class="flower" data-wish="May we keep making silly memories for years and years. 🫂">💐</button>
+  </div>
+  <div id="wishMsg" class="reveal">Your wishes will bloom here…</div>
+</section>
+
+<section class="panel" id="reasons">
+  <div class="eyebrow center">Surprise 07 · ten little truths</div><h2 class="center">10 reasons you're special 💗</h2>
+  <p class="sub center">Open each heart. Yes, all ten. No skipping!</p>
+  <div class="grid" id="reasonsGrid"></div>
+  <div id="reasonCount" class="small center" style="margin-top:12px">0 of 10 opened</div>
+</section>
+
+<section class="panel" id="awards">
+  <div class="eyebrow center">Surprise 08 · official awards</div><h2 class="center">The Hemana Awards 🏆</h2>
+  <p class="sub center">Awarded by the International Committee of One Bestie.</p>
+  <div class="grid">
+    <div class="tile"><div style="font-size:32px">👑</div><strong>Drama Queen</strong>For premium-level expressions.</div>
+    <div class="tile"><div style="font-size:32px">🎭</div><strong>Mixed Emotions Champion</strong>Five moods in five minutes.</div>
+    <div class="tile"><div style="font-size:32px">🤫</div><strong>Gossip Department</strong>Confidential matters handled daily.</div>
+    <div class="tile"><div style="font-size:32px">💞</div><strong>Softest Heart</strong>Under all that drama.</div>
+    <div class="tile"><div style="font-size:32px">😂</div><strong>Professional Irritator</strong>Annoying, but irreplaceable.</div>
+    <div class="tile"><div style="font-size:32px">🫂</div><strong>Partner in Crime</strong>Lifetime membership granted.</div>
+  </div>
+</section>
+
+<section class="panel center" id="final">
+  <div class="eyebrow">The last surprise · but not the last memory</div>
+  <div style="font-size:48px">🌙✨💗</div>
+  <h2>One and a half years down…</h2>
+  <h1 style="font-size:clamp(42px,8vw,68px)">A lifetime<br>to go!</h1>
+  <p>College may end, routines may change and life may take us in different directions. But I hope we never become the kind of friends who only say, "We should meet sometime."</p>
+  <p class="kannada">ನೀನು ಯಾವಾಗಲೂ ಖುಷಿಯಾಗಿರಬೇಕು ಕಣೇ. ನಿನ್ನ ಎಲ್ಲಾ ಕನಸುಗಳು ನನಸಾಗಲಿ. ❤️</p>
+  <p><strong>Happy Birthday, Hemana!</strong><br>Keep shining, keep laughing, and never forget that you have a friend who is always cheering for you.</p>
+  <div class="actions"><button class="btn" id="celebrate">Celebrate one more time! 🎉</button><button class="btn secondary" id="topBtn">Read it all again ↟</button></div>
+  <p class="small">Made with a whole lot of love, just for you.</p>
+</section>
+</div>
+<footer>Designed with love for Hemana · from your forever partner in crime 💗</footer>
+</main>
+<script>
+// Original gentle birthday melody created with Web Audio (no external song or audio file).
+let audioCtx=null, melodyTimer=null, noteIndex=0, musicOn=false;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,880,783.99,698.46,659.25,587.33];
+function playNote(freq,when,duration=.28){
+  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.type='sine'; osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(.075,when+.035);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.02);
+}
+async function toggleMusic(){
+ const btn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus');
+ if(musicOn){clearInterval(melodyTimer);musicOn=false;btn.textContent='♫ Play our birthday tune';status.textContent='Music paused. Tap play whenever you like.';return}
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();
+ musicOn=true;btn.textContent='Ⅱ Pause birthday tune';status.textContent='Playing a little original birthday melody for you 💗';
+ const tick=()=>{playNote(notes[noteIndex%notes.length],audioCtx.currentTime,.32);noteIndex++};
+ tick();melodyTimer=setInterval(tick,390);
+}
+document.getElementById('musicBtn').onclick=toggleMusic;
+function confetti(){
+ const chars=['💗','✨','🎉','🌸','💕','🎀'];
+ for(let i=0;i<55;i++){let e=document.createElement('span');e.className='confetti';e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*1.2+'s';e.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}
+}
+function floatHearts(){for(let i=0;i<18;i++){let e=document.createElement('span');e.className='float';e.textContent=['💗','💕','🦋','✨'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*2+'s';e.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),8000)}}
+document.getElementById('openBtn').onclick=()=>{document.getElementById('journey').classList.remove('hidden');document.getElementById('openBtn').textContent='Surprise opened! 💖';confetti();floatHearts();document.getElementById('letter').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+document.getElementById('topBtn').onclick=()=>document.getElementById('top').scrollIntoView({behavior:'smooth'});
+function revealLetter(){document.getElementById('letterText').classList.remove('hidden');document.getElementById('envelope').innerHTML='<span>💗</span>';confetti()}
+document.getElementById('envelope').onclick=revealLetter;document.getElementById('envelope').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealLetter()}};
+
+// Scratch card
+const canvas=document.getElementById('scratchCanvas'),ctx=canvas.getContext('2d');let scratching=false;
+function drawScratch(){canvas.style.transition='none';canvas.style.opacity='1';ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#ed9db8';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#8f3f65';ctx.font='bold 43px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('SCRATCH ME 💗',canvas.width/2,canvas.height/2+14);ctx.globalCompositeOperation='destination-out'}
+drawScratch();
+function scratchAt(e){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,38,0,Math.PI*2);ctx.fill();let d=ctx.getImageData(0,0,canvas.width,canvas.height).data,clear=0;for(let i=3;i<d.length;i+=32)if(d[i]===0)clear++;if(clear/(d.length/32)>.42){canvas.style.transition='opacity .45s';canvas.style.opacity='.12'}}
+canvas.addEventListener('pointerdown',e=>{scratching=true;canvas.setPointerCapture(e.pointerId);scratchAt(e)});canvas.addEventListener('pointermove',e=>{if(scratching)scratchAt(e)});canvas.addEventListener('pointerup',()=>scratching=false);canvas.addEventListener('pointercancel',()=>scratching=false);
+document.getElementById('resetScratch').onclick=drawScratch;
+
+// Cake
+function blow(){document.getElementById('cakeEmoji').textContent='🍰';document.getElementById('cakeMsg').textContent='WISH GRANTED! May this year bring you the happiest surprises. ✨💗';confetti()}
+document.getElementById('cakeEmoji').onclick=blow;document.getElementById('cakeEmoji').onkeydown=e=>{if(e.key==='Enter')blow()};
+document.getElementById('relight').onclick=()=>{document.getElementById('cakeEmoji').textContent='🎂';document.getElementById('cakeMsg').textContent='Three… two… one… tap the cake! 🕯️'};
+
+// Fortune cookie
+const fortunes=['A beautiful opportunity is looking for you. Say yes to yourself. ✨','Your smile is going to make somebody’s day today. 💗','A year full of growth, laughter and lovely surprises is coming. 🌷','Your dreams are not too big. Keep going, girl! 🦋','Your best memories are still waiting to happen — hopefully with me! 😂','You are more loved than you know. Never forget that. 🫂'];
+document.getElementById('cookie').onclick=()=>{document.getElementById('fortuneMsg').textContent=fortunes[Math.floor(Math.random()*fortunes.length)];document.getElementById('cookie').style.transform='rotate(12deg) scale(1.1)'};
+
+// Quiz
+const questions=[
+ {q:'What is our official engineering-life status?',a:['Silent library members','Forever partners in crime','Only assignment partners'],c:1,why:'Correct. The crime department is open 24/7. 😂'},
+ {q:'What happens when we get together?',a:['Only serious discussions','We become perfectly quiet','Random talks, laughter and madness'],c:2,why:'Exactly. Seriousness has left the chat.'},
+ {q:'How many moments are special in our friendship?',a:['Only one','Every little moment','Only exam holidays'],c:1,why:'Every little moment becomes a memory. ❤️'},
+ {q:'What should happen after engineering?',a:['Become strangers','Say “meet sometime” forever','Keep this friendship going'],c:2,why:'That is the only acceptable answer. 🫂'}
+];let qi=0;
+function renderQ(){if(qi>=questions.length){document.getElementById('quizArea').classList.add('hidden');document.getElementById('quizDone').classList.remove('hidden');document.getElementById('quizProgress').style.width='100%';return}
+ let q=questions[qi];document.getElementById('question').textContent=(qi+1)+'. '+q.q;document.getElementById('options').innerHTML='';document.getElementById('quizFeedback').textContent='';document.getElementById('quizProgress').style.width=(qi/questions.length*100)+'%';
+ q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='quiz-option';b.textContent=a;b.onclick=()=>{document.querySelectorAll('.quiz-option').forEach(x=>x.disabled=true);document.getElementById('quizFeedback').textContent=i===q.c?q.why:'Wrong answer! Try again in your next birthday. 😂';setTimeout(()=>{qi++;renderQ()},1100)};document.getElementById('options').appendChild(b)})}
+renderQ();
+
+// Wish flowers
+document.querySelectorAll('.flower').forEach(b=>b.onclick=()=>{document.getElementById('wishMsg').textContent=b.dataset.wish;b.textContent='💖';b.disabled=true;});
+
+// Ten reasons
+const reasons=['You make ordinary days feel special.','You bring your own kind of madness.','You care more than you sometimes show.','You make me laugh at the most random things.','You are never just one mood — you are the whole weather forecast. 😂','I can be myself around you.','You make college life more memorable.','You are my gossip and secret-sharing partner.','Even silly little moments become memories with you.','Because you are simply YOU, and that is enough. ❤️'];
+let opened=0;const rg=document.getElementById('reasonsGrid');
+reasons.forEach((r,i)=>{let b=document.createElement('button');b.className='tile';b.innerHTML='<div style="font-size:25px">💗</div><strong>Reason '+(i+1)+'</strong><span>Tap to open</span>';b.onclick=()=>{if(b.dataset.open)return;b.dataset.open='1';b.innerHTML='<strong>Reason '+(i+1)+'</strong><span>'+r+'</span>';opened++;document.getElementById('reasonCount').textContent=opened+' of 10 opened';if(opened===10)confetti()};rg.appendChild(b)});
+document.getElementById('celebrate').onclick=()=>{confetti();floatHearts();document.getElementById('celebrate').textContent='HAPPY BIRTHDAY HEMANA! 🎉💗'};
+</script>
+</body>
+</html>
